@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Writer Advanced</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- MediaPipe dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Video Feed & Canvas Overlay -->
+        <div class="view-container">
+            <video class="input_video" autoplay playsinline></video>
+            <canvas class="output_canvas"></canvas> <!-- For drawing -->
+            <canvas class="hand_canvas"></canvas>   <!-- For tracking dots -->
+            
+            <div id="loading" class="loading">Initializing Camera & Models...</div>
+        </div>
+
+        <!-- Floating Status Pill -->
+        <div class="status-pill" id="status-pill">
+            <span id="status-icon">✌️</span>
+            <span id="status-text">HOVERING</span>
+        </div>
+
+        <!-- Sidebar UI -->
+        <div class="sidebar">
+            
+            <div class="section">
+                <span class="section-title">COLORS</span>
+                <div class="color-grid">
+                    <div class="color-btn active" style="background: #ff00ff;" data-color="#ff00ff"></div>
+                    <div class="color-btn" style="background: #00ffff;" data-color="#00ffff"></div>
+                    <div class="color-btn" style="background: #ffff00;" data-color="#ffff00"></div>
+                    <div class="color-btn" style="background: #00ff00;" data-color="#00ff00"></div>
+                    
+                    <div class="color-btn" style="background: #ff3333;" data-color="#ff3333"></div>
+                    <div class="color-btn" style="background: #ffffff;" data-color="#ffffff"></div>
+                    <div class="color-btn" style="background: #ff9900;" data-color="#ff9900"></div>
+                    <div class="color-btn" style="background: #9900ff;" data-color="#9900ff"></div>
+                </div>
+            </div>
+
+            <div class="section sliders-section">
+                <div class="slider-container">
+                    <span class="section-title">THICKNESS</span>
+                    <input type="range" id="thickness-slider" min="1" max="50" value="10">
+                    <span class="slider-value" id="val-thickness">10px</span>
+                </div>
+                
+                <div class="slider-container">
+                    <span class="section-title">GLOW</span>
+                    <input type="range" id="glow-slider" min="0" max="100" value="50">
+                    <span class="slider-value" id="val-glow">50%</span>
+                </div>
+            </div>
+
+            <div class="action-tools">
+                <button class="tool-btn" id="undo-btn" title="Undo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
+                </button>
+
+                <button class="tool-btn" id="save-btn" title="Save">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                </button>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
